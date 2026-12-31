@@ -9,7 +9,7 @@ html, body { margin: 0; height: 100%; font-family: system-ui, -apple-system, "Se
 main { padding: 14px; }
 .panel { display: none; }
 .panel.active { display: grid; }
-#panel-characters { grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; }
+#panel-view { grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; }
 .stage-wrap { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .stage { position: relative; width: 100%; height: min(72vh, 680px); min-height: 360px; border-radius: 14px; overflow: hidden; background: radial-gradient(circle at 50% 35%, #3b4a6b 0%, #1f2638 70%); }
 .stage canvas { display: block; width: 100% !important; height: 100% !important; touch-action: none; }
@@ -32,10 +32,12 @@ main { padding: 14px; }
 .soon-card h2 { margin-top: 0; }
 #panel-soon.active { display: block; }
 @media (max-width: 860px) {
-  #panel-characters { grid-template-columns: 1fr; }
+  #panel-view { grid-template-columns: 1fr; }
   .stage { min-height: 320px; height: 60vh; }
 }
 .legal { max-width: 760px; margin: 0 auto; line-height: 1.55; }
 .legal a { color: #9db8ff; }
 .legal table { border-collapse: collapse; width: 100%; font-size: 14px; }
 .legal td, .legal th { border-bottom: 1px solid #2c3446; padding: 6px 8px; text-align: left; vertical-align: top; }
+
+[hidden] { display: none !important; }

@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Unique Maker</title>
-  <meta name="description" content="Make new unique 3D characters from CC0 parts. Free to use, no credit needed.">
+  <meta name="description" content="Make new unique 3D characters, cars, trucks, trains, houses and objects from CC0 parts. Free to use, no credit needed.">
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
   <script type="importmap">
   {
@@ -21,21 +22,21 @@
     <nav class="tabs" id="tabs">
       <button class="tab active" data-cat="characters">Characters</button>
       <button class="tab" data-cat="cars">Cars</button>
-      <button class="tab" data-cat="buses">Buses</button>
       <button class="tab" data-cat="trucks">Trucks</button>
-      <button class="tab" data-cat="planes">Planes</button>
       <button class="tab" data-cat="trains">Trains</button>
       <button class="tab" data-cat="houses">Houses</button>
-      <button class="tab" data-cat="anime">Anime characters</button>
       <button class="tab" data-cat="objects">Objects</button>
+      <button class="tab" data-cat="buses">Buses</button>
+      <button class="tab" data-cat="planes">Planes</button>
+      <button class="tab" data-cat="anime">Anime characters</button>
     </nav>
     <a class="about-link" href="about.html">About and licence</a>
   </header>
 
   <main>
-    <section id="panel-characters" class="panel active">
+    <section id="panel-view" class="panel active">
       <div class="stage-wrap">
-        <div id="stage" class="stage" aria-label="3D character viewer"></div>
+        <div id="stage" class="stage" aria-label="3D viewer"></div>
         <div class="id-row">
           <span>ID: <strong id="uid">-</strong></span>
           <input id="seedInput" type="text" maxlength="8" placeholder="type an ID to open it" aria-label="ID">
@@ -44,8 +45,8 @@
       </div>
 
       <aside class="controls">
-        <h2>Demo character</h2>
-        <p class="hint">Every "Make new unique" click mixes CC0 body, skin, hair, hat, glasses, scarf, backpack and shoes into a new combination with its own ID.</p>
+        <h2 id="ctrlTitle">Demo character</h2>
+        <p class="hint" id="ctrlHint"></p>
         <div class="btn-row">
           <button id="make" class="btn primary">Make new unique</button>
           <button id="spin" class="btn">Turntable: on</button>
@@ -54,20 +55,26 @@
           <button id="savePng" class="btn">Save as PNG</button>
           <button id="saveGlb" class="btn">Download 3D file (GLB)</button>
         </div>
-        <h3>Colours</h3>
-        <label class="swatch">Skin <input id="cSkin" type="color"></label>
-        <label class="swatch">Top <input id="cTop" type="color"></label>
-        <label class="swatch">Hair <input id="cHair" type="color"></label>
-        <label class="swatch">Accents <input id="cAccent" type="color"></label>
-        <p class="hint small" id="status"></p>
+        <div id="colours-char" hidden>
+          <h3>Colours</h3>
+          <label class="swatch">Skin <input id="cSkin" type="color"></label>
+          <label class="swatch">Top <input id="cTop" type="color"></label>
+          <label class="swatch">Hair <input id="cHair" type="color"></label>
+          <label class="swatch">Accents <input id="cAccent" type="color"></label>
+        </div>
+        <div id="colours-kit" hidden>
+          <h3>Colours</h3>
+          <label class="swatch">Paint <input id="cPaint" type="color" value="#ffffff"></label>
+        </div>
+        <p class="hint small" id="status" aria-live="polite"></p>
       </aside>
     </section>
 
     <section id="panel-soon" class="panel">
       <div class="soon-card">
         <h2 id="soonTitle">Coming next</h2>
-        <p>This category is not built yet. It will only go live when the 3D parts for it are checked and public.</p>
-        <p class="small">Tell us which one you want next and it will be done after the characters.</p>
+        <p id="soonText"></p>
+        <p class="small">Tell us which one you want next and it will be done after the others.</p>
       </div>
     </section>
   </main>

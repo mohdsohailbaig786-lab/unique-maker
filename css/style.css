@@ -41,3 +41,7 @@ main { padding: 14px; }
 .legal td, .legal th { border-bottom: 1px solid #2c3446; padding: 6px 8px; text-align: left; vertical-align: top; }
 
 [hidden] { display: none !important; }
+
+.featured-card { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin: 14px 14px 0; padding: 10px 14px; border-radius: 12px; background: #1b2233; border: 1px solid #3b4a6b; color: #e8eefc; text-decoration: none; font-size: 14px; }
+.featured-card strong { color: #9db8ff; }
+.featured-card:hover { border-color: #9db8ff; }
